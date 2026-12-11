@@ -1,4 +1,4 @@
-import { profile, skills } from '../data/profile';
+import { profile, summary, experience, skills, education } from '../data/profile';
 import { projects } from '../data/projects';
 
 export const Header = () => (
@@ -58,22 +58,47 @@ export const About = () => (
       <div className="sec-head"><h2 id="sobre-title">Sobre mí</h2></div>
       <div className="about">
         <div>
-          <p>
-            Soy Mariano, de Buenos Aires. Trabajo como Desarrollador Full Stack Semi Senior en
-            Tecso Coop.
-          </p>
-          <p>
-            Antes hice testing manual y automatización de QA. Eso me dejó una costumbre: escribir
-            pensando primero en los casos que rompen.
-          </p>
+          {summary.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </div>
         <dl>
-          <dt>Lenguajes y librerías</dt>
-          <dd>{skills.languages.join(', ')}</dd>
-          <dt>Herramientas</dt>
-          <dd>{skills.tools.join(', ')}</dd>
+          {skills.map((s) => (
+            <div key={s.group}>
+              <dt>{s.group}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
         </dl>
       </div>
+
+      <h3 className="sub-title">Experiencia</h3>
+      <ol className="xp" aria-label="Experiencia">
+        {experience.map((job) => (
+          <li key={`${job.company}-${job.period}-${job.role}`}>
+            <span className="xp-when">{job.period}</span>
+            <div>
+              <h4>{job.role}</h4>
+              <p className="xp-co">{job.company}</p>
+              <ul>
+                {job.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="sub-title">Formación</h3>
+      <dl className="edu">
+        <dt>Carrera</dt>
+        <dd>{education.degree}</dd>
+        <dt>Cursos</dt>
+        <dd>{education.courses.join(' · ')}</dd>
+        <dt>Idiomas</dt>
+        <dd>{education.languages}</dd>
+      </dl>
     </section>
   </div>
 );

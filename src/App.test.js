@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import App from './App';
 import { projects } from './data/projects';
+import { experience } from './data/profile';
 
 test('shows the name and role in the header and intro', () => {
   render(<App />);
@@ -39,4 +40,38 @@ test('does not ship placeholder contact data', () => {
   const { container } = render(<App />);
   expect(container.innerHTML).not.toMatch(/example\.com/);
   expect(screen.getAllByRole('link', { name: /github/i }).some((a) => a.getAttribute('href') === 'https://github.com/mariano115')).toBe(true);
+});
+
+describe('sobre mí (CV)', () => {
+  test('shows the summary and each work experience from the data', () => {
+    render(<App />);
+    const about = document.getElementById('sobre-mi');
+    expect(about).toHaveTextContent(/más de 8 años/i);
+    const list = within(about).getByRole('list', { name: /experiencia/i });
+    // direct children only: each job also has nested bullet items
+    const items = Array.from(list.children);
+    expect(items).toHaveLength(experience.length);
+    experience.forEach((job, i) => {
+      expect(items[i]).toHaveTextContent(job.role);
+      expect(items[i]).toHaveTextContent(job.company);
+      expect(items[i]).toHaveTextContent(job.period);
+    });
+  });
+
+  test('groups skills and lists education and languages', () => {
+    render(<App />);
+    const about = document.getElementById('sobre-mi');
+    ['Frontend', 'Backend', 'Bases de datos', 'Testing y DevOps'].forEach((g) =>
+      expect(within(about).getByText(g)).toBeInTheDocument()
+    );
+    expect(about).toHaveTextContent(/inglés b2/i);
+    expect(about).toHaveTextContent(/análisis de sistemas/i);
+  });
+
+  test('does not publish client names or security details', () => {
+    render(<App />);
+    expect(document.body.textContent).not.toMatch(
+      /credicoop|río uruguay|rio uruguay|\bOCA\b|dino|ripley|prisma|telecom|tu cuota|mercado pago|captcha|informix|miles de pólizas/i
+    );
+  });
 });
