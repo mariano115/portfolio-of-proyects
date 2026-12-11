@@ -1,17 +1,17 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import HomePage from './pages/Home/HomePage'
-import './App.css';
+import { Header, Intro, ProjectIndex, About, Contact, Footer } from './components/Sections';
+import './styles/portfolio.css';
 
-const App = () => {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
-}
+const App = () => (
+  <>
+    <Header />
+    <main>
+      <Intro />
+      <ProjectIndex />
+      <About />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+);
 
 export default App;
